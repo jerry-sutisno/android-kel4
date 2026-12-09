@@ -1,0 +1,93 @@
+{
+  "info": {
+    "name": "TRPL508-Logbook-API",
+    "description": "Koleksi pengujian RESTful API Monitoring Logbook Magang (Studi Kasus 7 - Kelompok 4)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/api-logbook/api"
+    },
+    {
+      "key": "token",
+      "value": "PASTE_TOKEN_LOGIN_DISINI"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Login Mahasiswa (200 OK)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"gilang@mhs.pei.ac.id\",\n  \"password\": \"password\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/login.php",
+          "host": ["{{base_url}}"],
+          "path": ["login.php"]
+        }
+      }
+    },
+    {
+      "name": "2. Get List & Analitik Logbook (200 OK)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/logbook.php",
+          "host": ["{{base_url}}"],
+          "path": ["logbook.php"]
+        }
+      }
+    },
+    {
+      "name": "3. Create Logbook - Tes Validasi Server (422 Unprocessable Entity)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tanggal_kegiatan\": \"2027-05-01\",\n  \"judul_aktivitas\": \"Tes\",\n  \"deskripsi_pekerjaan\": \"Testing validasi server\",\n  \"kategori_kompetensi\": \"Backend\",\n  \"durasi_jam\": 25\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/logbook.php",
+          "host": ["{{base_url}}"],
+          "path": ["logbook.php"]
+        }
+      }
+    }
+  ]
+}
